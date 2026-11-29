@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Here We Go 5 - Unit 4: How Many Koalas Are There? &amp; Christmas 互動學習網</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-amber-50/40 to-sky-50/70 min-h-screen text-slate-800 antialiased selection:bg-emerald-200">
+
+  <!-- 頂部導覽與學習進度儀表板 -->
+  <header class="bg-white/95 backdrop-blur-md border-b-4 border-emerald-500 shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- 標題與單元標籤 -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-amber-400 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+            🐨
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full border border-emerald-300">翰林版 Here We Go 5 · G5 上學期</span>
+              <span class="px-2.5 py-0.5 text-xs font-bold bg-rose-100 text-rose-800 rounded-full border border-rose-300">Animals 動物 &amp; 🎄 Christmas</span>
+            </div>
+            <h1 class="text-base sm:text-xl md:text-2xl font-extrabold text-slate-800 tracking-tight mt-0.5">
+              Unit 4: How Many Koalas Are There?
+            </h1>
+          </div>
+        </div>
+
+        <!-- 學生班級座號姓名、語速、匯出成績單、重置 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 學生資訊輸入 -->
+          <div class="flex items-center bg-slate-100 rounded-xl px-3 py-1.5 border border-slate-200 focus-within:border-emerald-500 focus-within:bg-white transition">
+            <i class="fa-solid fa-id-card text-emerald-600 mr-2 text-sm"></i>
+            <input
+              type="text"
+              id="studentIdInput"
+              placeholder="班級-座號-姓名 (如 502-08 林小美)"
+              class="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none w-48 sm:w-56"
+            />
+          </div>
+
+          <!-- 全域語速切換 -->
+          <button
+            id="globalRateBtn"
+            onclick="toggleSpeechRate()"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs sm:text-sm border border-sky-300 transition active:scale-95"
+            title="切換全域英語語音朗讀速度"
+          >
+            <i class="fa-solid fa-volume-high"></i>
+            <span id="rateLabel">語速: 1.0x (正常)</span>
+          </button>
+
+          <!-- 匯出學習成績單 -->
+          <button
+            onclick="openReportModal()"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-300 transition active:scale-95"
+            title="查看與複製學習成績單"
+          >
+            <i class="fa-solid fa-file-export"></i>
+            <span>成績單</span>
+          </button>
+
+          <!-- 重置進度 -->
+          <button
+            onclick="openResetModal()"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs sm:text-sm border border-rose-200 transition active:scale-95"
+            title="清除本單元所有測驗紀錄"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="hidden sm:inline">重置</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 學習進度儀表板數據列 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-slate-100">
+        <!-- 完成題數與進度 -->
+        <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-2.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-emerald-700">總完成題數 / 進度</p>
+            <p class="text-base sm:text-lg font-black text-emerald-950">
+              <span id="dashDone">0</span> / <span id="dashTotalItems">34</span> 題
+              <span class="text-xs font-extrabold text-emerald-600 ml-1">(<span id="dashProgress">0</span>%)</span>
+            </p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-200/70 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+        </div>
+
+        <!-- 總得分與正確率 -->
+        <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-2.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-sky-700">總得分 / 正確率</p>
+            <p class="text-base sm:text-lg font-black text-sky-950">
+              <span id="dashScore">0</span> 分
+              <span class="text-xs font-extrabold text-sky-600 ml-1">(正確率 <span id="dashAccuracy">0</span>%)</span>
+            </p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-sky-200/70 text-sky-700 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+        </div>
+
+        <!-- 榮譽稱號與星等徽章 -->
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 flex items-center justify-between col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <p class="text-xs font-bold text-amber-800">學習星等與榮譽稱號</p>
+              <span id="dashBadgeTitle" class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[11px] font-black">
+                🌱 森林見習生
+              </span>
+            </div>
+            <div id="dashStars" class="text-base sm:text-lg text-amber-400 tracking-wider mt-0.5 flex items-center gap-1">
+              <i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+              <span class="text-xs text-slate-500 font-semibold ml-1.5">完成各模組累積星星解鎖「雙語小達人」！</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-200/70 text-amber-700 flex items-center justify-center text-xl shrink-0">
+            🏅
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區塊 -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- 課前有聲複習區 (可收合) -->
+    <section class="mb-6 bg-white rounded-3xl shadow-sm border-2 border-emerald-200 overflow-hidden">
+      <button
+        onclick="toggleStudyGuide()"
+        class="w-full px-5 py-3.5 bg-gradient-to-r from-emerald-100/80 via-amber-50 to-rose-100/70 flex items-center justify-between text-left hover:brightness-95 transition"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm text-lg">
+            🔊
+          </span>
+          <div>
+            <h2 class="font-extrabold text-slate-800 text-sm sm:text-lg">課前有聲複習區：動物單複數、耶誕單字、核心句型 &amp; Phonics (u_e, ue, ui)</h2>
+            <p class="text-xs text-slate-600">點擊任意單字卡或句子即可聆聽美式英語發音（支援頂部 1.0x / 0.75x 語速切換）！</p>
+          </div>
+        </div>
+        <span id="guideToggleIcon" class="text-emerald-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-emerald-200 shrink-0">
+          <span>展開複習</span>
+          <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+        </span>
+      </button>
+
+      <div id="studyGuideContent" class="hidden p-5 border-t border-emerald-100 space-y-6 bg-white">
+        <!-- 1. 動物核心單字 (單數 & 複數發音) -->
+        <div>
+          <h3 class="text-sm font-extrabold text-emerald-800 mb-2.5 flex items-center gap-1.5">
+            <span>🦁</span> 1. 動物核心單字 (點擊單字聽單數，點擊「+s 複數」聽複數變化)
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="animalCardsContainer"></div>
+        </div>
+
+        <!-- 2. 耶誕節文化單字與節慶用語 -->
+        <div>
+          <h3 class="text-sm font-extrabold text-rose-700 mb-2.5 flex items-center gap-1.5">
+            <span>🎄</span> 2. 耶誕節文化單字與節慶用語 (Festival - Christmas)
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-3" id="christmasCardsContainer"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="christmasPhrasesContainer"></div>
+        </div>
+
+        <!-- 3. 核心句型、日常用語與 Phonics -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-200">
+            <h3 class="text-sm font-extrabold text-sky-900 mb-2.5 flex items-center gap-1.5">
+              <span>💬</span> 3. 核心句型文法 &amp; 日常用語
+            </h3>
+            <ul class="space-y-2 text-sm" id="sentenceCardsContainer"></ul>
+          </div>
+
+          <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+            <h3 class="text-sm font-extrabold text-amber-900 mb-2.5 flex items-center gap-1.5">
+              <span>🔤</span> 4. 自然發音 Phonics (長母音 u_e, ue, ui)
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="phonicsCardsContainer"></div>
+            <div class="mt-3 p-3 rounded-xl bg-white/90 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+              <strong>🌏 文化小百科（澳大利亞特有動物）：</strong>澳洲（Australia）有許多獨特的動物，例如無尾熊（<strong>koala</strong>，喜歡吃尤加利葉）和袋鼠（<strong>kangaroo</strong>，有育兒袋且擅長跳躍）！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五大測驗與練習分頁導覽 (Tabs) -->
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-6" aria-label="五大練習模組">
+      <button onclick="switchTab('mastery')" id="tab-mastery" class="tab-btn group p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-emerald-100 text-emerald-700 group-hover:scale-105 transition">
+            <i class="fa-solid fa-star"></i>
+          </span>
+          <span id="badge-mastery" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0/10</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-800 text-sm sm:text-base">1. 精熟測驗</div>
+          <div class="text-xs text-slate-500">單字・文法・耶誕 (10題)</div>
+        </div>
+      </button>
+
+      <button onclick="switchTab('phrase')" id="tab-phrase" class="tab-btn group p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-amber-100 text-amber-700 group-hover:scale-105 transition">
+            <i class="fa-solid fa-puzzle-piece"></i>
+          </span>
+          <span id="badge-phrase" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0/6</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-800 text-sm sm:text-base">2. 短語句型重組</div>
+          <div class="text-xs text-slate-500">點擊詞卡排句子 (6題)</div>
+        </div>
+      </button>
+
+      <button onclick="switchTab('listening')" id="tab-listening" class="tab-btn group p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-sky-100 text-sky-700 group-hover:scale-105 transition">
+            <i class="fa-solid fa-headphones"></i>
+          </span>
+          <span id="badge-listening" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0/6</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-800 text-sm sm:text-base">3. 聽力測驗</div>
+          <div class="text-xs text-slate-500">語音聽辨與問答 (6題)</div>
+        </div>
+      </button>
+
+      <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn group p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-indigo-100 text-indigo-700 group-hover:scale-105 transition">
+            <i class="fa-solid fa-book-open"></i>
+          </span>
+          <span id="badge-reading" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0/4</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-800 text-sm sm:text-base">4. 閱讀測驗</div>
+          <div class="text-xs text-slate-500">動物園與澳洲動物 (4題)</div>
+        </div>
+      </button>
+
+      <button onclick="switchTab('cloze')" id="tab-cloze" class="tab-btn group p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between shadow-sm col-span-2 sm:col-span-1">
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-rose-100 text-rose-700 group-hover:scale-105 transition">
+            <i class="fa-solid fa-gift"></i>
+          </span>
+          <span id="badge-cloze" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0/8</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-800 text-sm sm:text-base">5. 生活情境克漏字</div>
+          <div class="text-xs text-slate-500">動物園＆耶誕派對 (8格)</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         模組 1：精熟測驗 (Mastery Quiz - 10題四選一)
+         ===================================================================== -->
+    <section id="panel-mastery" class="module-panel space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-emerald-950 flex items-center gap-2">
+              <span>🦁</span> 模組一：精熟測驗 (Mastery Quiz)
+            </h2>
+            <p class="text-sm text-slate-600 mt-0.5">先點選你的答案，再按下<strong>「檢核答案」</strong>（或直接選擇後檢核），立即查看正誤與詳細解析！</p>
+          </div>
+          <button onclick="resetModule('mastery')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重新練習本單元
+          </button>
+        </div>
+
+        <div id="masteryQuestionsContainer" class="space-y-5 mt-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         模組 2：短語與句型重組練習 (Phrase & Sentence Builder - 6題)
+         ===================================================================== -->
+    <section id="panel-phrase" class="module-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-amber-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-amber-950 flex items-center gap-2">
+              <span>🧩</span> 模組二：短語與句型重組練習 (Phrase &amp; Sentence Builder)
+            </h2>
+            <p class="text-sm text-slate-600 mt-0.5">點擊下方詞卡將單字排入作答區（點擊已選詞卡可退回），完成後點擊<strong>「檢核答案」</strong>。</p>
+          </div>
+          <button onclick="resetModule('phrase')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重新練習本單元
+          </button>
+        </div>
+
+        <div id="phraseQuestionsContainer" class="space-y-6 mt-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         模組 3：聽力測驗 (Listening Challenge - 6題)
+         ===================================================================== -->
+    <section id="panel-listening" class="module-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-sky-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-sky-950 flex items-center gap-2">
+              <span>🎧</span> 模組三：聽力測驗 (Listening Challenge)
+            </h2>
+            <p class="text-sm text-slate-600 mt-0.5">點擊「播放題目語音 (1.0x)」或「慢速播放 (0.75x)」仔細聽題目，選擇答案後按下<strong>「檢核答案」</strong>才會顯示聽力原文喔！</p>
+          </div>
+          <button onclick="resetModule('listening')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重新練習本單元
+          </button>
+        </div>
+
+        <div id="listeningQuestionsContainer" class="space-y-5 mt-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         模組 4：閱讀測驗 (Reading Comprehension - 短文 + 4題理解)
+         ===================================================================== -->
+    <section id="panel-reading" class="module-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-indigo-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-indigo-950 flex items-center gap-2">
+              <span>📖</span> 模組四：閱讀測驗 (Reading Comprehension)
+            </h2>
+            <p class="text-sm text-slate-600 mt-0.5">閱讀下方關於動物園探險與澳洲特有動物的短文（支援逐句與全文語音朗讀），再完成 4 題閱讀理解！</p>
+          </div>
+          <button onclick="resetModule('reading')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重新練習本單元
+          </button>
+        </div>
+
+        <!-- 閱讀短文卡片 -->
+        <div class="mt-5 bg-gradient-to-br from-emerald-50 via-amber-50/60 to-indigo-50 rounded-3xl p-5 sm:p-6 border-2 border-indigo-200 shadow-inner">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">Reading Story</span>
+              <h3 class="text-lg sm:text-xl font-black text-indigo-950">A Fun Day at the Zoo &amp; Australian Animals</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="speakReadingPassage(1.0)"
+                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition active:scale-95"
+              >
+                <i class="fa-solid fa-volume-high"></i> 全文朗讀 (1.0x)
+              </button>
+              <button
+                onclick="speakReadingPassage(0.75)"
+                class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95"
+              >
+                <i class="fa-solid fa-turtle"></i> 慢速 (0.75x)
+              </button>
+              <button
+                onclick="stopSpeech()"
+                class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition active:scale-95"
+                title="停止朗讀"
+              >
+                <i class="fa-solid fa-stop"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 動物園區導覽圖示列 (內建 SVG / Emoji) -->
+          <div class="bg-white/85 rounded-2xl p-3 mb-4 border border-indigo-100 flex flex-wrap items-center justify-around gap-2 text-xs sm:text-sm font-bold text-slate-700">
+            <span class="flex items-center gap-1.5 bg-amber-100 text-amber-900 px-3 py-1 rounded-xl">🦁 3 Lions</span>
+            <span class="flex items-center gap-1.5 bg-sky-100 text-sky-900 px-3 py-1 rounded-xl">🐘 1 Elephant</span>
+            <span class="flex items-center gap-1.5 bg-emerald-100 text-emerald-900 px-3 py-1 rounded-xl">🐨 5 Koalas (Australia)</span>
+            <span class="flex items-center gap-1.5 bg-rose-100 text-rose-900 px-3 py-1 rounded-xl">🦘 Kangaroos &amp; 🦓 Zebras</span>
+          </div>
+
+          <div id="readingSentencesList" class="space-y-2.5 text-base sm:text-lg leading-relaxed text-slate-800 font-medium"></div>
+        </div>
+
+        <!-- 閱讀理解 4 題 -->
+        <div id="readingQuestionsContainer" class="space-y-5 mt-6"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         模組 5：生活情境克漏字測驗 (Situational Cloze - 2段情境共8格)
+         ===================================================================== -->
+    <section id="panel-cloze" class="module-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-rose-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-rose-950 flex items-center gap-2">
+              <span>🎄</span> 模組五：生活情境克漏字測驗 (Situational Cloze)
+            </h2>
+            <p class="text-sm text-slate-600 mt-0.5">根據動物園參觀與耶誕派對上下文，從下拉選單選出正確字詞，完成後點擊<strong>「檢核答案」</strong>。</p>
+          </div>
+          <button onclick="resetModule('cloze')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重新練習本單元
+          </button>
+        </div>
+
+        <div id="clozeSituationsContainer" class="space-y-6 mt-5"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 bg-rose-50 p-4 rounded-2xl border border-rose-200">
+          <div class="text-sm font-bold text-rose-900" id="clozeSummaryText">
+            請完成上方兩段生活情境共 8 個空格後，點擊右側按鈕進行即時檢核與解析！
+          </div>
+          <button
+            onclick="checkClozeAnswers()"
+            class="px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95 flex items-center gap-2"
+          >
+            <i class="fa-solid fa-check-double"></i> 檢核答案 (全部 8 格)
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="max-w-6xl mx-auto px-4 py-8 text-center text-xs sm:text-sm text-slate-500">
+    <p class="font-semibold text-slate-600">國小五年級英語第一學期 Unit 4: How Many Koalas Are There? &amp; Festival - Christmas 互動學習網</p>
+    <p class="mt-1">單一檔案設計・支援電腦、平板與手機・內建 Web Speech API 英語朗讀與 LocalStorage 自動存檔</p>
+  </footer>
+
+  <!-- 自訂訊息提示框 (Toast) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-bold">
+      <i id="toastIcon" class="fa-solid fa-circle-info text-emerald-400"></i>
+      <span id="toastMsg">提示訊息</span>
+    </div>
+  </div>
+
+  <!-- 自訂重置確認 Modal -->
+  <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-200">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-xl font-black text-slate-800">確定要重置 Unit 4 所有進度嗎？</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        這將會清除本單元五大模組的所有作答紀錄、分數與星等徽章（您的班級座號姓名會保留，且不會影響 Unit 3 的紀錄）。
+      </p>
+      <div class="flex items-center justify-end gap-3 mt-6">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          取消
+        </button>
+        <button onclick="confirmResetAll()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+          確定重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 匯出學習成績單 Modal -->
+  <div id="reportModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-300">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">🏆</span>
+          <div>
+            <h3 class="text-lg font-black text-slate-800">Unit 4 英語學習成績單</h3>
+            <p class="text-xs text-slate-500">可一鍵複製並傳送給老師或家長檢視</p>
+          </div>
+        </div>
+        <button onclick="closeReportModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <textarea
+        id="reportTextArea"
+        readonly
+        rows="11"
+        class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none leading-relaxed"
+      ></textarea>
+
+      <div class="flex items-center justify-end gap-3 mt-4">
+        <button onclick="closeReportModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          關閉
+        </button>
+        <button onclick="copyReportText()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-copy"></i> 一鍵複製成績單
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. Unit 4 & Christmas 核心教學資料庫
+       ========================================================================== */
+    const STUDY_GUIDE = {
+      animals: [
+        { singular: 'elephant', plural: 'elephants', zh: '大象', emoji: '🐘' },
+        { singular: 'horse', plural: 'horses', zh: '馬', emoji: '🐴' },
+        { singular: 'lion', plural: 'lions', zh: '獅子', emoji: '🦁' },
+        { singular: 'monkey', plural: 'monkeys', zh: '猴子', emoji: '🐵' },
+        { singular: 'tiger', plural: 'tigers', zh: '老虎', emoji: '🐯' },
+        { singular: 'turtle', plural: 'turtles', zh: '烏龜', emoji: '🐢' },
+        { singular: 'zebra', plural: 'zebras', zh: '斑馬', emoji: '🦓' },
+        { singular: 'koala', plural: 'koalas', zh: '無尾熊', emoji: '🐨' },
+      ],
+      christmasVocab: [
+        { word: 'a bell', zh: '鈴鐺', emoji: '🔔' },
+        { word: 'a candy cane', zh: '拐杖糖', emoji: '🍬' },
+        { word: 'a Christmas tree', zh: '耶誕樹', emoji: '🎄' },
+        { word: 'a star', zh: '星星', emoji: '⭐' },
+        { word: 'a stocking', zh: '耶誕襪', emoji: '🧦' },
+        { word: 'Santa Claus', zh: '耶誕老人', emoji: '🎅' },
+      ],
+      christmasPhrases: [
+        { en: "Let's open the gifts.", zh: '我們來拆禮物吧！' },
+        { en: 'Merry Christmas!', zh: '耶誕快樂！' },
+      ],
+      sentences: [
+        { en: "How many lions are there? There's one lion.", zh: '那裡有幾隻獅子？有一隻獅子。（單數用 There\'s）' },
+        { en: 'There are nine lions.', zh: '那裡有九隻獅子。（複數 2 以上用 There are + 名詞加 s）' },
+        { en: 'Does he like horses? Yes, he does.', zh: '他喜歡馬嗎？是的，他喜歡。' },
+        { en: "No, she doesn't. She likes zebras.", zh: '不，她不喜歡。她喜歡斑馬。（he/she/it 肯定句動詞 like 加 s）' },
+        { en: 'Take care! / Calm down.', zh: '日常用語：保重（小心）！／冷靜點！' },
+      ],
+      phonics: [
+        { word: 'cute', rule: 'u_e', zh: '可愛的' },
+        { word: 'fuse', rule: 'u_e', zh: '保險絲' },
+        { word: 'Luke', rule: 'u_e', zh: '路克(人名)' },
+        { word: 'flute', rule: 'u_e', zh: '長笛' },
+        { word: 'blue', rule: 'ue', zh: '藍色的' },
+        { word: 'glue', rule: 'ue', zh: '膠水' },
+        { word: 'juice', rule: 'ui', zh: '果汁' },
+        { word: 'suit', rule: 'ui', zh: '西裝；套裝' },
+      ]
+    };
+
+    // 模組一：精熟測驗 (10 題四選一)
+    const MASTERY_QUESTIONS = [
+      {
+        id: 'u4_m1',
+        tag: '動物單複數與數量',
+        question: 'A: How many ______ are there?   B: There are twelve.',
+        options: ['koalas', 'koala', 'a koala', 'one koala'],
+        answer: 0,
+        explanation: 'How many 後面必須接「複數可數名詞」（表示「有多少個……」），且答句為 twelve（12隻），因此 koala 字尾必須加 s，選 koalas。'
+      },
+      {
+        id: 'u4_m2',
+        tag: 'There is / There are 文法',
+        question: 'Look at the zoo! ______ one big elephant and eight monkeys.',
+        options: ["There's", 'There are', 'They are', 'It is'],
+        answer: 0,
+        explanation: 'There is / There are 句型的單複數判斷原則為「就近原則」，看緊接在後面的第一個名詞！第一個名詞是 "one big elephant"（一隻大象，單數），所以用 There\'s (There is)。'
+      },
+      {
+        id: 'u4_m3',
+        tag: '第三人稱單數動詞變化',
+        question: "A: Does Amy like tigers?   B: No, she doesn't. She ______ turtles.",
+        options: ['likes', 'like', 'liking', 'is like'],
+        answer: 0,
+        explanation: '在現在簡單式肯定句中，當主詞是第三人稱單數（he, she, it 或單數人名）時，一般動詞 like 字尾必須加 s，變成 likes！'
+      },
+      {
+        id: 'u4_m4',
+        tag: '助動詞 Do / Does 問答',
+        question: '______ your brother like horses? Yes, he does.',
+        options: ['Does', 'Do', 'Is', 'Are'],
+        answer: 0,
+        explanation: '句子中有一般動詞 like，且主詞 your brother（你哥哥）是第三人稱單數（等同 he），形成疑問句時句首要借用助動詞 Does（答句也提示了 Yes, he does.）。'
+      },
+      {
+        id: 'u4_m5',
+        tag: '耶誕節文化單字',
+        question: 'On Christmas Eve, kids hang a ______ by the bed or fireplace for Santa Claus to put gifts in.',
+        options: ['stocking', 'candy cane', 'bell', 'star'],
+        answer: 0,
+        explanation: '耶誕夜時小朋友會掛在床邊或壁爐旁讓耶誕老人放禮物的是「耶誕襪」（stocking）。candy cane 是拐杖糖，bell 是鈴鐺，star 是星星。'
+      },
+      {
+        id: 'u4_m6',
+        tag: '日常用語應用',
+        question: 'Your friend is very angry and shouting（大喊大叫）. What can you say to him?',
+        options: ['Calm down.', 'Say cheese!', 'Merry Christmas!', 'Good night.'],
+        answer: 0,
+        explanation: '當朋友非常生氣、激動或緊張時，安撫對方的日常用語是 "Calm down."（冷靜點！）。而 "Take care!" 則是道別或關心對方健康時的「保重／小心！」。'
+      },
+      {
+        id: 'u4_m7',
+        tag: '自然發音 Phonics',
+        question: '選出與單字 "juice" 劃線母音（ui）發音相同的字：',
+        options: ['blue', 'bus', 'duck', 'run'],
+        answer: 0,
+        explanation: '本課自然發音學習長母音 /u/（或 /ju/）的三種拼法：u_e, ue, ui。juice (ui) 與 blue (ue) 都發長母音 /u/；而 bus, duck, run 的 u 則發短母音 /ʌ/。'
+      },
+      {
+        id: 'u4_m8',
+        tag: '自然發音 Phonics',
+        question: 'Which word has the "u_e" phonics pattern like "cute" and "flute"?',
+        options: ['Luke', 'glue', 'suit', 'cup'],
+        answer: 0,
+        explanation: '題目詢問哪個字具有「u_e」（母音 u + 子音 + 不發音的 e）拼讀結構，與 cute, flute 相同。答案是人名 Luke（u-k-e）。glue 是 ue，suit 是 ui。'
+      },
+      {
+        id: 'u4_m9',
+        tag: '數字與數量計算',
+        question: 'There are twenty zebras and thirty horses on the farm. How many animals are there in all（總共）?',
+        options: ['There are fifty animals.', 'There are fifteen animals.', 'There are forty animals.', 'There is fifty animal.'],
+        answer: 0,
+        explanation: 'twenty（20）+ thirty（30）= fifty（50）！fifteen 是 15，forty 是 40。50 隻動物為複數，需用 There are fifty animals.。'
+      },
+      {
+        id: 'u4_m10',
+        tag: '澳洲特有動物文化',
+        question: 'Which animal is famous in Australia and loves eating eucalyptus leaves（尤加利葉）?',
+        options: ['koala', 'lion', 'zebra', 'tiger'],
+        answer: 0,
+        explanation: '澳大利亞（Australia）最具代表性且愛吃尤加利葉的樹棲動物是無尾熊（koala）！lion、zebra 多分布於非洲草原，tiger 分布於亞洲。'
+      }
+    ];
+
+    // 模組二：短語與句型重組 (6 題)
+    const PHRASE_QUESTIONS = [
+      {
+        id: 'u4_p1',
+        zh: '那裡有幾隻無尾熊？',
+        words: ['How', 'many', 'koalas', 'are', 'there?'],
+        explanation: '詢問數量的核心句型：How many + 複數名詞 (koalas) + are there?'
+      },
+      {
+        id: 'u4_p2',
+        zh: '那裡有九隻獅子。',
+        words: ['There', 'are', 'nine', 'lions.'],
+        explanation: '表示「某處有（複數）人事物」：There are + 數字 (nine) + 複數名詞 (lions)。'
+      },
+      {
+        id: 'u4_p3',
+        zh: '他喜歡大象嗎？',
+        words: ['Does', 'he', 'like', 'elephants?'],
+        explanation: '詢問第三人稱單數（he）的喜好：Does + he + 原形動詞 (like) + 複數名詞 (elephants)?（注意：有 Does 出現時，like 不加 s！）'
+      },
+      {
+        id: 'u4_p4',
+        zh: '不，她不喜歡。她喜歡斑馬。',
+        words: ['No,', 'she', "doesn't.", 'She', 'likes', 'zebras.'],
+        explanation: '否定簡答用 No, she doesn\'t.；後面肯定句主詞是 She，動詞 like 字尾要加 s 變成 likes！'
+      },
+      {
+        id: 'u4_p5',
+        zh: '耶誕快樂！我們來拆禮物吧。',
+        words: ['Merry', 'Christmas!', "Let's", 'open', 'the', 'gifts.'],
+        explanation: '結合本課兩句耶誕節常用語：Merry Christmas!（耶誕快樂！）與 Let\'s open the gifts.（我們來拆禮物吧！）。'
+      },
+      {
+        id: 'u4_p6',
+        zh: '路克有一支藍色的長笛。',
+        words: ['Luke', 'has', 'a', 'blue', 'flute.'],
+        explanation: '結合 Phonics (u_e, ue) 單字 Luke（路克）、blue（藍色的）、flute（長笛），主詞 Luke 為單數，動詞「有」用 has。'
+      }
+    ];
+
+    // 模組三：聽力測驗 (6 題 - 檢核後才顯示原文)
+    const LISTENING_QUESTIONS = [
+      {
+        id: 'u4_l1',
+        type: '聽音辨認數量',
+        audioText: 'How many turtles are there? There are sixteen turtles.',
+        question: '請聆聽對話，選出烏龜的正確數量：',
+        options: ['16 隻 (sixteen)', '60 隻 (sixty)', '6 隻 (six)', '17 隻 (seventeen)'],
+        answer: 0,
+        explanation: '【聽力原文】"How many turtles are there? There are sixteen turtles."（那裡有幾隻烏龜？那裡有十六隻烏龜。）注意区分 sixteen（16）與 sixty（60）的重音！'
+      },
+      {
+        id: 'u4_l2',
+        type: '聽對話辨認喜好',
+        audioText: 'Does Mia like monkeys? No, she doesn’t. She likes koalas.',
+        question: '請問 Mia 喜歡哪一種動物？',
+        options: ['無尾熊 (koalas)', '猴子 (monkeys)', '老虎 (tigers)', '斑馬 (zebras)'],
+        answer: 0,
+        explanation: '【聽力原文】"Does Mia like monkeys? No, she doesn’t. She likes koalas."（Mia 喜歡猴子嗎？不，她不喜歡。她喜歡無尾熊。）'
+      },
+      {
+        id: 'u4_l3',
+        type: '聽音選最適當回應',
+        audioText: 'How many horses are there?',
+        question: '請仔細聽問句，選出最符合文法的回答：',
+        options: ["There's one horse.", 'Yes, he does.', 'She likes horses.', "Let's open the gifts."],
+        answer: 0,
+        explanation: '【聽力原文】"How many horses are there?"（那裡有幾匹馬？）詢問數量應用 There\'s one horse. 或 There are... 來回答。'
+      },
+      {
+        id: 'u4_l4',
+        type: '聽自然發音單字 (Phonics)',
+        audioText: 'cute, glue, juice, suit',
+        question: '請聆聽這四個單字，它們共同包含哪一個母音發音？',
+        options: ['長母音 u (如 blue)', '長母音 o (如 boat)', '長母音 e (如 bee)', '長母音 a (如 cake)'],
+        answer: 0,
+        explanation: '【聽力原文】"cute, glue, juice, suit"——這四個字分別運用了 u_e (cute)、ue (glue)、ui (juice, suit)，都發出長母音 /u/（或 /ju/）。'
+      },
+      {
+        id: 'u4_l5',
+        type: '聽情境選日常用語',
+        audioText: 'Goodbye, Grandma! Take care!',
+        question: '說話者向奶奶道別時說了什麼祝福的話？',
+        options: ['保重！ (Take care!)', '冷靜點！ (Calm down.)', '笑一個！ (Say cheese!)', '不好意思！ (Excuse me.)'],
+        answer: 0,
+        explanation: '【聽力原文】"Goodbye, Grandma! Take care!"（再見，奶奶！保重喔！）Take care! 用於道別時請對方保重身體或路上小心。'
+      },
+      {
+        id: 'u4_l6',
+        type: '聽耶誕節短句',
+        audioText: 'Look at the Christmas tree! There is a big yellow star on the top.',
+        question: '請問耶誕樹的最頂端有什麼東西？',
+        options: ['一顆黃色的星星 (a yellow star)', '一隻耶誕襪 (a stocking)', '一根拐杖糖 (a candy cane)', '一個鈴鐺 (a bell)'],
+        answer: 0,
+        explanation: '【聽力原文】"Look at the Christmas tree! There is a big yellow star on the top."（看那棵耶誕樹！最頂端有一顆大大的黃色星星。）'
+      }
+    ];
+
+    // 模組四：閱讀測驗 (短文 + 4 題理解)
+    const READING_PASSAGE = [
+      "Today is Saturday. Ben and his sister, Chloe, are at the Happy Zoo.",
+      "First, they see some lions. How many lions are there? There are three lions!",
+      "Next, they see one big elephant. Ben likes elephants, but Chloe doesn't.",
+      "Does Chloe like zebras? No, she doesn't. She likes koalas!",
+      "They go to the Australian Animal House. There are five cute koalas in the trees.",
+      "The zookeeper says, 'Koalas are from Australia. They sleep a lot and eat leaves.'",
+      "Ben and Chloe also see two kangaroos jumping there. They have a great time!"
+    ];
+
+    const READING_QUESTIONS = [
+      {
+        id: 'u4_r1',
+        question: 'How many lions are there at the Happy Zoo?',
+        options: ['There are three lions.', 'There is one lion.', 'There are five lions.', 'There are two lions.'],
+        answer: 0,
+        explanation: '根據文章第二句："How many lions are there? There are three lions!" 可知動物園裡有 3 隻獅子。'
+      },
+      {
+        id: 'u4_r2',
+        question: 'What animal does Chloe like?',
+        options: ['She likes koalas.', 'She likes elephants.', 'She likes zebras.', 'She likes lions.'],
+        answer: 0,
+        explanation: '根據文章第三、四句："Ben likes elephants, but Chloe doesn\'t. Does Chloe like zebras? No, she doesn\'t. She likes koalas!" 可知 Chloe 喜歡無尾熊。'
+      },
+      {
+        id: 'u4_r3',
+        question: 'Where are koalas from?',
+        options: ['Australia.', 'Taiwan.', 'America.', 'Japan.'],
+        answer: 0,
+        explanation: '文章第六句動物園管理員說："Koalas are from Australia."（無尾熊來自澳大利亞）。'
+      },
+      {
+        id: 'u4_r4',
+        question: 'What other Australian animal do Ben and Chloe see jumping?',
+        options: ['Two kangaroos.', 'Five tigers.', 'Three turtles.', 'One horse.'],
+        answer: 0,
+        explanation: '文章最後一句提到："Ben and Chloe also see two kangaroos jumping there."（他們也看到兩隻袋鼠在那裡跳躍）。'
+      }
+    ];
+
+    // 模組五：生活情境克漏字 (2 段生活情境對話，共 8 格)
+    const CLOZE_SITUATIONS = [
+      {
+        id: 'u4_c_sec1',
+        title: '情境一：在動物園參觀並討論喜歡的動物 (At the Zoo)',
+        icon: '🐨',
+        fullTextForSpeech: "Leo: Look! How many monkeys are there in the tree? Emma: There are seven monkeys! They are so cute. Leo: Calm down, Leo! Don't shout. Does your sister like monkeys? Emma: No, she doesn't. She likes turtles.",
+        segments: [
+          { type: 'text', content: 'Leo: Wow! Look over there! How many ' },
+          {
+            type: 'blank',
+            id: 'c1',
+            options: ['monkeys', 'monkey', 'a monkey'],
+            answer: 'monkeys',
+            explanation: 'How many 後面要接複數可數名詞，monkey 的複數直接加 s，即 monkeys。'
+          },
+          { type: 'text', content: ' are there in the tree?<br/>Emma: ' },
+          {
+            type: 'blank',
+            id: 'c2',
+            options: ['There are', "There's", 'They is'],
+            answer: 'There are',
+            explanation: '後面接著 seven monkeys（七隻猴子，複數），因此要用 There are。'
+          },
+          { type: 'text', content: ' seven monkeys! They are so cute!<br/>Emma: ' },
+          {
+            type: 'blank',
+            id: 'c3',
+            options: ['Calm down.', 'Merry Christmas!', 'Good night.'],
+            answer: 'Calm down.',
+            explanation: 'Leo 看到猴子太興奮大叫，Emma 提醒他「冷靜點！不要大喊大叫」，日常用語是 Calm down.。'
+          },
+          { type: 'text', content: ' Don’t shout. By the way, does your sister like monkeys?<br/>Leo: No, she doesn’t. She ' },
+          {
+            type: 'blank',
+            id: 'c4',
+            options: ['likes', 'like', 'liking'],
+            answer: 'likes',
+            explanation: '主詞 She 為第三人稱單數，肯定句中的一般動詞 like 字尾必須加 s，成為 likes。'
+          },
+          { type: 'text', content: ' turtles.' }
+        ]
+      },
+      {
+        id: 'u4_c_sec2',
+        title: '情境二：耶誕派對與交換禮物時刻 (Christmas Party & Gift Time)',
+        icon: '🎅',
+        fullTextForSpeech: "Mom: Merry Christmas, kids! Look under the Christmas tree. There are many gifts! Kevin: Hooray! Is that a gift from Santa Claus? Mom: Yes! Let's open the gifts. Dad: It's snowing outside. Please wear your coat and take care!",
+        segments: [
+          { type: 'text', content: 'Mom: ' },
+          {
+            type: 'blank',
+            id: 'c5',
+            options: ['Merry Christmas!', 'Excuse me.', 'Calm down.'],
+            answer: 'Merry Christmas!',
+            explanation: '耶誕派對見面時的節慶祝福語是 Merry Christmas!（耶誕快樂！）。'
+          },
+          { type: 'text', content: ' Look under the ' },
+          {
+            type: 'blank',
+            id: 'c6',
+            options: ['Christmas tree', 'candy cane', 'bell'],
+            answer: 'Christmas tree',
+            explanation: '耶誕禮物通常會放在「耶誕樹」（Christmas tree）底下（under the Christmas tree）。'
+          },
+          { type: 'text', content: '. There are many gifts!<br/>Kevin: Hooray! Are they from ' },
+          {
+            type: 'blank',
+            id: 'c7',
+            options: ['Santa Claus', 'a stocking', 'a star'],
+            answer: 'Santa Claus',
+            explanation: '送禮物給小朋友的是「耶誕老人」（Santa Claus）。'
+          },
+          { type: 'text', content: '?<br/>Mom: Yes! ' },
+          {
+            type: 'blank',
+            id: 'c8',
+            options: ["Let's open the gifts.", 'Where are you going?', 'What day is today?'],
+            answer: "Let's open the gifts.",
+            explanation: '本課耶誕節核心用語："Let\'s open the gifts."（我們來拆禮物吧！）。'
+          },
+          { type: 'text', content: ' (Later, Grandpa goes home.) Mom: It’s cold outside. Please <strong>take care!</strong>' }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. 狀態管理與 LocalStorage 持久化 (獨立 Key: hwg5_u4_learning_progress_v1)
+       ========================================================================== */
+    const STORAGE_KEY = 'hwg5_u4_learning_progress_v1';
+
+    let appState = {
+      studentId: '',
+      speechRate: 1.0,
+      activeTab: 'mastery',
+      // 精熟測驗: { u4_m1: { selected: 0, checked: true } }
+      mastery: {},
+      // 短語重組: { u4_p1: { selectedIndices: [], checked: false, isCorrect: false } }
+      phrase: {},
+      // 聽力測驗: { u4_l1: { selected: 0, checked: true } }
+      listening: {},
+      // 閱讀測驗: { u4_r1: { selected: 0, checked: true } }
+      reading: {},
+      // 克漏字: { answers: { c1: 'monkeys' }, checked: false }
+      cloze: {
+        answers: {},
+        checked: false
+      }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            cloze: {
+              answers: parsed.cloze?.answers || {},
+              checked: parsed.cloze?.checked || false
+            }
+          };
+        }
+      } catch (e) {
+        console.warn('讀取進度失敗:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('儲存進度失敗:', e);
+      }
+      updateDashboard();
+    }
+
+    /* ==========================================================================
+       3. Web Speech API 美式英語語音朗讀引擎 (en-US)
+       ========================================================================== */
+    let preferredVoice = null;
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      preferredVoice =
+        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha'))) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => v.lang.startsWith('en'));
+    }
+
+    if ('speechSynthesis' in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    }
+
+    function speakText(text, customRate = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      if (preferredVoice) utterance.voice = preferredVoice;
+      utterance.rate = customRate !== null ? customRate : appState.speechRate;
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function toggleSpeechRate() {
+      appState.speechRate = appState.speechRate === 1.0 ? 0.75 : 1.0;
+      updateRateButtonUI();
+      saveProgress();
+      showToast(`已切換全域朗讀語速為 ${appState.speechRate}x`, 'info');
+    }
+
+    function updateRateButtonUI() {
+      const label = document.getElementById('rateLabel');
+      if (label) {
+        label.textContent = appState.speechRate === 1.0 ? '語速: 1.0x (正常)' : '語速: 0.75x (慢速)';
+      }
+    }
+
+    function speakReadingPassage(rate) {
+      speakText(READING_PASSAGE.join(' '), rate);
+    }
+
+    /* ==========================================================================
+       4. 課前有聲複習區渲染
+       ========================================================================== */
+    function renderStudyGuide() {
+      // 1. 動物單字卡 (單數 + 複數發音)
+      document.getElementById('animalCardsContainer').innerHTML = STUDY_GUIDE.animals.map(a => `
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${a.emoji}</span>
+              <div>
+                <div class="font-extrabold text-slate-800 text-sm sm:text-base">${a.singular}</div>
+                <div class="text-xs text-slate-500 font-medium">${a.zh}</div>
+              </div>
+            </div>
+            <button
+              onclick="speakText('${a.singular}')"
+              class="w-8 h-8 rounded-xl bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 flex items-center justify-center transition shadow-2xs"
+              title="朗讀單數: ${a.singular}"
+            >
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </div>
+          <button
+            onclick="speakText('${a.plural}')"
+            class="w-full py-1 px-2.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center justify-between transition"
+          >
+            <span>複數：${a.plural}</span>
+            <i class="fa-solid fa-volume-low text-amber-600"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // 2. 耶誕節單字卡
+      document.getElementById('christmasCardsContainer').innerHTML = STUDY_GUIDE.christmasVocab.map(c => `
+        <button
+          onclick="speakText('${c.word}')"
+          class="bg-rose-50/70 hover:bg-rose-100/80 border border-rose-200 rounded-2xl p-2.5 text-center transition active:scale-95 flex flex-col items-center justify-center"
+        >
+          <span class="text-2xl mb-1">${c.emoji}</span>
+          <div class="font-extrabold text-slate-800 text-xs sm:text-sm">${c.word} <i class="fa-solid fa-volume-low text-rose-500 text-xs"></i></div>
+          <div class="text-[11px] text-slate-500 font-medium">${c.zh}</div>
+        </button>
+      `).join('');
+
+      // 耶誕節用語
+      document.getElementById('christmasPhrasesContainer').innerHTML = STUDY_GUIDE.christmasPhrases.map(p => `
+        <button
+          onclick="speakText(\`${p.en.replace(/'/g, "\\'")}\`)"
+          class="bg-gradient-to-r from-rose-500 to-emerald-600 text-white rounded-2xl px-4 py-2.5 flex items-center justify-between text-left shadow-xs hover:brightness-105 transition active:scale-99"
+        >
+          <div>
+            <div class="font-extrabold text-sm sm:text-base">${p.en}</div>
+            <div class="text-xs text-white/90">${p.zh}</div>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-volume-high text-xs"></i>
+          </span>
+        </button>
+      `).join('');
+
+      // 3. 核心句型與日常用語
+      document.getElementById('sentenceCardsContainer').innerHTML = STUDY_GUIDE.sentences.map(s => `
+        <li class="bg-white p-2.5 rounded-xl border border-sky-100 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-slate-800 text-xs sm:text-sm">${s.en}</div>
+            <div class="text-xs text-slate-500">${s.zh}</div>
+          </div>
+          <button onclick="speakText(\`${s.en.replace(/'/g, "\\'")}\`)" class="w-8 h-8 rounded-lg bg-sky-100 hover:bg-sky-600 text-sky-700 hover:text-white flex items-center justify-center shrink-0 transition">
+            <i class="fa-solid fa-volume-high text-xs"></i>
+          </button>
+        </li>
+      `).join('');
+
+      // 4. Phonics (u_e, ue, ui)
+      document.getElementById('phonicsCardsContainer').innerHTML = STUDY_GUIDE.phonics.map(p => `
+        <button
+          onclick="speakText('${p.word}')"
+          class="bg-white hover:bg-amber-100/80 border border-amber-200 rounded-xl p-2 text-center transition active:scale-95"
+        >
+          <span class="inline-block px-1.5 py-0.2 text-[10px] font-black bg-amber-100 text-amber-900 rounded">${p.rule}</span>
+          <div class="font-extrabold text-slate-800 text-sm mt-0.5">${p.word} <i class="fa-solid fa-volume-low text-amber-600 text-xs"></i></div>
+          <div class="text-[11px] text-slate-500">${p.zh}</div>
+        </button>
+      `).join('');
+    }
+
+    function toggleStudyGuide() {
+      const content = document.getElementById('studyGuideContent');
+      const icon = document.querySelector('#guideToggleIcon i');
+      const label = document.querySelector('#guideToggleIcon span');
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+        label.textContent = '收合複習';
+      } else {
+        content.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+        label.textContent = '展開複習';
+      }
+    }
+
+    /* ==========================================================================
+       5. 五大測驗模組渲染與即時檢核邏輯
+       ========================================================================== */
+
+    // --- 模組 1：精熟測驗 ---
+    function renderMastery() {
+      const container = document.getElementById('masteryQuestionsContainer');
+      container.innerHTML = MASTERY_QUESTIONS.map((q, idx) => {
+        const record = appState.mastery[q.id] || { selected: undefined, checked: false };
+        const isChecked = record.checked;
+        const isCorrect = record.selected === q.answer;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          const isSelected = record.selected === optIdx;
+          let btnStyle = 'bg-slate-50 hover:bg-emerald-50 border-slate-200 text-slate-800';
+          let badgeHtml = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-600 font-extrabold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
+
+          if (!isChecked && isSelected) {
+            btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+            badgeHtml = `<span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
+          } else if (isChecked) {
+            if (optIdx === q.answer) {
+              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+              badgeHtml = `<span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>`;
+            } else if (isSelected) {
+              btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+              badgeHtml = `<span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
+            } else {
+              btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <div class="flex items-center gap-1.5">
+              <button
+                onclick="selectMasteryOption('${q.id}', ${optIdx})"
+                class="flex-1 p-3 rounded-2xl border-2 font-bold text-sm sm:text-base text-left flex items-center gap-3 transition active:scale-[0.99] ${btnStyle}"
+              >
+                ${badgeHtml}
+                <span>${opt}</span>
+              </button>
+              <button
+                onclick="speakText(\`${opt.replace(/'/g, "\\'")}\`)"
+                class="p-3 rounded-2xl bg-slate-100 hover:bg-emerald-100 text-slate-500 hover:text-emerald-700 border border-slate-200 transition"
+                title="朗讀選項"
+              >
+                <i class="fa-solid fa-volume-low"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-3xl border-2 ${isChecked ? (isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200 bg-white'} transition">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-black text-xs">Q${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">${q.tag}</span>
+              </div>
+              <button
+                onclick="speakText(\`${q.question.replace(/______/g, 'blank').replace(/'/g, "\\'")}\`)"
+                class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs flex items-center gap-1.5 shrink-0 transition"
+              >
+                <i class="fa-solid fa-volume-high"></i> 朗讀題目
+              </button>
+            </div>
+
+            <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-4 leading-relaxed">${q.question}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4">
+              ${optionsHtml}
+            </div>
+
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <button
+                onclick="checkMasteryAnswer('${q.id}')"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition active:scale-95 flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-check-circle"></i> 檢核答案
+              </button>
+              ${!isChecked && record.selected !== undefined ? '<span class="text-xs font-bold text-emerald-700">已選擇選項，請點擊「檢核答案」查看解析！</span>' : ''}
+            </div>
+
+            ${isChecked ? `
+              <div class="mt-4 p-4 rounded-2xl ${isCorrect ? 'bg-emerald-100/80 border border-emerald-300 text-emerald-950' : 'bg-rose-50 border border-rose-300 text-slate-800'}">
+                <div class="font-extrabold text-sm flex items-center gap-2 mb-1">
+                  ${isCorrect
+                    ? '<i class="fa-solid fa-circle-check text-emerald-600 text-base"></i> <span class="text-emerald-800">答對了！完全正確！</span>'
+                    : `<i class="fa-solid fa-circle-xmark text-rose-600 text-base"></i> <span class="text-rose-700">答錯囉！正確答案是 (${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}</span>`
+                  }
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-700"><strong>【詳細解析】</strong>${q.explanation}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectMasteryOption(qId, optIdx) {
+      appState.mastery[qId] = { selected: optIdx, checked: false };
+      saveProgress();
+      renderMastery();
+    }
+
+    function checkMasteryAnswer(qId) {
+      const record = appState.mastery[qId];
+      if (!record || record.selected === undefined) {
+        showToast('請先點選一個答案選項再檢核喔！', 'warning');
+        return;
+      }
+      record.checked = true;
+      saveProgress();
+      renderMastery();
+    }
+
+    // --- 模組 2：短語與句型重組 ---
+    function getShuffledWords(q) {
+      const indexed = q.words.map((w, i) => ({ word: w, origIdx: i }));
+      return indexed.sort((a, b) => ((a.origIdx * 5 + q.id.charCodeAt(4)) % 11) - ((b.origIdx * 5 + q.id.charCodeAt(4)) % 11));
+    }
+
+    function renderPhrase() {
+      const container = document.getElementById('phraseQuestionsContainer');
+      container.innerHTML = PHRASE_QUESTIONS.map((q, idx) => {
+        if (!appState.phrase[q.id]) {
+          appState.phrase[q.id] = { selectedIndices: [], checked: false, isCorrect: false };
+        }
+        const state = appState.phrase[q.id];
+        const shuffled = getShuffledWords(q);
+
+        const selectedHtml = state.selectedIndices.length === 0
+          ? `<span class="text-slate-400 text-sm font-medium italic">請依序點擊下方詞卡排列句子...</span>`
+          : state.selectedIndices.map((origIdx, pos) => `
+              <button
+                onclick="removePhraseWord('${q.id}', ${pos})"
+                class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow-2xs transition active:scale-95 flex items-center gap-1.5"
+                title="點擊退回此詞卡"
+              >
+                <span>${q.words[origIdx]}</span>
+                <i class="fa-solid fa-xmark text-amber-100 text-xs"></i>
+              </button>
+            `).join('');
+
+        const bankHtml = shuffled.map(item => {
+          const isUsed = state.selectedIndices.includes(item.origIdx);
+          return `
+            <button
+              onclick="addPhraseWord('${q.id}', ${item.origIdx})"
+              ${isUsed ? 'disabled' : ''}
+              class="px-3.5 py-2 rounded-xl border-2 font-extrabold text-sm sm:text-base transition ${
+                isUsed
+                  ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-not-allowed'
+                  : 'bg-white hover:bg-amber-50 border-amber-300 text-slate-800 shadow-2xs active:scale-95'
+              }"
+            >
+              ${item.word}
+            </button>
+          `;
+        }).join('');
+
+        const fullSentence = q.words.join(' ');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-3xl border-2 ${state.checked ? (state.isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200 bg-white'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-500 text-white font-black text-xs">第 ${idx + 1} 題</span>
+                <span class="text-base sm:text-lg font-extrabold text-slate-800">中文題意：${q.zh}</span>
+              </div>
+              <button
+                onclick="speakText(\`${fullSentence.replace(/'/g, "\\'")}\`)"
+                class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs flex items-center gap-1.5 transition"
+              >
+                <i class="fa-solid fa-volume-high"></i> 語音朗讀提示
+              </button>
+            </div>
+
+            <!-- 作答排列區 -->
+            <div class="min-h-[60px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-amber-300 flex flex-wrap items-center gap-2 mb-3">
+              ${selectedHtml}
+            </div>
+
+            <!-- 詞卡池 -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              ${bankHtml}
+            </div>
+
+            <!-- 檢核與清空按鈕 -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                onclick="checkPhraseAnswer('${q.id}')"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow-xs transition active:scale-95 flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-check-circle"></i> 檢核答案
+              </button>
+              <button
+                onclick="clearPhraseSelection('${q.id}')"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition"
+              >
+                <i class="fa-solid fa-eraser mr-1"></i> 清空重排
+              </button>
+            </div>
+
+            ${state.checked ? `
+              <div class="mt-4 p-4 rounded-2xl ${state.isCorrect ? 'bg-emerald-100/80 border border-emerald-300' : 'bg-rose-50 border border-rose-300'}">
+                <div class="font-extrabold text-sm mb-1 flex items-center gap-2">
+                  ${state.isCorrect
+                    ? '<i class="fa-solid fa-circle-check text-emerald-600"></i> <span class="text-emerald-800">完全正確！語序非常標準！</span>'
+                    : `<i class="fa-solid fa-circle-xmark text-rose-600"></i> <span class="text-rose-700">順序有誤喔！正確句子為：${fullSentence}</span>`
+                  }
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>【文法解析】</strong>${q.explanation}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addPhraseWord(qId, origIdx) {
+      const state = appState.phrase[qId];
+      if (!state.selectedIndices.includes(origIdx)) {
+        state.selectedIndices.push(origIdx);
+        state.checked = false;
+        saveProgress();
+        renderPhrase();
+      }
+    }
+
+    function removePhraseWord(qId, pos) {
+      const state = appState.phrase[qId];
+      state.selectedIndices.splice(pos, 1);
+      state.checked = false;
+      saveProgress();
+      renderPhrase();
+    }
+
+    function clearPhraseSelection(qId) {
+      appState.phrase[qId] = { selectedIndices: [], checked: false, isCorrect: false };
+      saveProgress();
+      renderPhrase();
+    }
+
+    function checkPhraseAnswer(qId) {
+      const q = PHRASE_QUESTIONS.find(item => item.id === qId);
+      const state = appState.phrase[qId];
+      if (state.selectedIndices.length < q.words.length) {
+        showToast('請先把所有單字卡都排進作答區再檢核喔！', 'warning');
+        return;
+      }
+      const userSentence = state.selectedIndices.map(i => q.words[i]).join(' ');
+      const correctSentence = q.words.join(' ');
+      state.checked = true;
+      state.isCorrect = userSentence === correctSentence;
+      if (state.isCorrect) {
+        speakText(correctSentence);
+      }
+      saveProgress();
+      renderPhrase();
+    }
+
+    // --- 模組 3：聽力測驗 ---
+    function renderListening() {
+      const container = document.getElementById('listeningQuestionsContainer');
+      container.innerHTML = LISTENING_QUESTIONS.map((q, idx) => {
+        const record = appState.listening[q.id] || { selected: undefined, checked: false };
+        const isChecked = record.checked;
+        const isCorrect = record.selected === q.answer;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          const isSelected = record.selected === optIdx;
+          let btnStyle = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-800';
+          if (!isChecked && isSelected) {
+            btnStyle = 'bg-sky-50 border-sky-500 text-sky-950 ring-2 ring-sky-200';
+          } else if (isChecked) {
+            if (optIdx === q.answer) {
+              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+            } else if (isSelected) {
+              btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+            } else {
+              btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            }
+          }
+          return `
+            <button
+              onclick="selectListeningOption('${q.id}', ${optIdx})"
+              class="p-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base text-left flex items-center gap-3 transition active:scale-[0.99] ${btnStyle}"
+            >
+              <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-3xl border-2 ${isChecked ? (isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200 bg-white'}">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-black text-xs">聽力 Q${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-bold text-xs">${q.type}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="speakText(\`${q.audioText.replace(/'/g, "\\'")}\`, 1.0)"
+                  class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-xs flex items-center gap-1.5 transition active:scale-95"
+                >
+                  <i class="fa-solid fa-play"></i> 播放題目語音 (1.0x)
+                </button>
+                <button
+                  onclick="speakText(\`${q.audioText.replace(/'/g, "\\'")}\`, 0.75)"
+                  class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95"
+                >
+                  <i class="fa-solid fa-turtle"></i> 慢速 (0.75x)
+                </button>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-4">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+              ${optionsHtml}
+            </div>
+
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <button
+                onclick="checkListeningAnswer('${q.id}')"
+                class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition active:scale-95 flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-check-circle"></i> 檢核答案
+              </button>
+              ${!isChecked ? '<span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-eye-slash mr-1"></i>聽力原文將於檢核答案後揭曉</span>' : ''}
+            </div>
+
+            ${isChecked ? `
+              <div class="mt-4 p-4 rounded-2xl ${isCorrect ? 'bg-emerald-100/80 border border-emerald-300' : 'bg-rose-50 border border-rose-300'}">
+                <div class="font-extrabold text-sm mb-1">
+                  ${isCorrect ? '🎉 聽力答對了！耳朵超靈敏！' : `💡 再聽一次看看！正確答案是 (${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}`}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ${q.explanation}
+                </p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectListeningOption(qId, optIdx) {
+      appState.listening[qId] = { selected: optIdx, checked: false };
+      saveProgress();
+      renderListening();
+    }
+
+    function checkListeningAnswer(qId) {
+      const record = appState.listening[qId];
+      if (!record || record.selected === undefined) {
+        showToast('請先聆聽語音並選擇一個答案再檢核喔！', 'warning');
+        return;
+      }
+      record.checked = true;
+      saveProgress();
+      renderListening();
+    }
+
+    // --- 模組 4：閱讀測驗 ---
+    function renderReading() {
+      document.getElementById('readingSentencesList').innerHTML = READING_PASSAGE.map(sent => `
+        <div class="group flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/90 transition">
+          <button
+            onclick="speakText(\`${sent.replace(/'/g, "\\'")}\`)"
+            class="mt-1 w-7 h-7 rounded-lg bg-indigo-100 hover:bg-indigo-600 text-indigo-700 hover:text-white flex items-center justify-center shrink-0 transition"
+            title="單句朗讀"
+          >
+            <i class="fa-solid fa-volume-high text-xs"></i>
+          </button>
+          <p class="text-slate-800">${sent}</p>
+        </div>
+      `).join('');
+
+      const qContainer = document.getElementById('readingQuestionsContainer');
+      qContainer.innerHTML = READING_QUESTIONS.map((q, idx) => {
+        const record = appState.reading[q.id] || { selected: undefined, checked: false };
+        const isChecked = record.checked;
+        const isCorrect = record.selected === q.answer;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          const isSelected = record.selected === optIdx;
+          let btnStyle = 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800';
+          if (!isChecked && isSelected) {
+            btnStyle = 'bg-indigo-50 border-indigo-500 text-indigo-950 ring-2 ring-indigo-200';
+          } else if (isChecked) {
+            if (optIdx === q.answer) {
+              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+            } else if (isSelected) {
+              btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+            } else {
+              btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            }
+          }
+          return `
+            <button
+              onclick="selectReadingOption('${q.id}', ${optIdx})"
+              class="p-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base text-left flex items-center gap-3 transition active:scale-[0.99] ${btnStyle}"
+            >
+              <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-3xl border-2 ${isChecked ? (isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200 bg-white'}">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-black text-xs">閱讀 Q${idx + 1}</span>
+              <button
+                onclick="speakText(\`${q.question.replace(/'/g, "\\'")}\`)"
+                class="px-3 py-1 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-xs flex items-center gap-1 transition"
+              >
+                <i class="fa-solid fa-volume-high"></i> 朗讀題目
+              </button>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-3.5">${q.question}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+              ${optionsHtml}
+            </div>
+            <button
+              onclick="checkReadingAnswer('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition active:scale-95 flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-check-circle"></i> 檢核答案
+            </button>
+            ${isChecked ? `
+              <div class="mt-4 p-4 rounded-2xl ${isCorrect ? 'bg-emerald-100/80 border border-emerald-300' : 'bg-rose-50 border border-rose-300'}">
+                <div class="font-extrabold text-sm mb-1">
+                  ${isCorrect ? '🌟 閱讀理解完全正確！' : `📖 再對照上方短文找找線索！正確答案是 (${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}`}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>【文章線索解析】</strong>${q.explanation}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectReadingOption(qId, optIdx) {
+      appState.reading[qId] = { selected: optIdx, checked: false };
+      saveProgress();
+      renderReading();
+    }
+
+    function checkReadingAnswer(qId) {
+      const record = appState.reading[qId];
+      if (!record || record.selected === undefined) {
+        showToast('請先點選一個答案選項再檢核喔！', 'warning');
+        return;
+      }
+      record.checked = true;
+      saveProgress();
+      renderReading();
+    }
+
+    // --- 模組 5：生活情境克漏字 ---
+    function renderCloze() {
+      const container = document.getElementById('clozeSituationsContainer');
+      const isChecked = appState.cloze.checked;
+
+      container.innerHTML = CLOZE_SITUATIONS.map(sit => {
+        const paragraphHtml = sit.segments.map(seg => {
+          if (seg.type === 'text') {
+            return `<span>${seg.content}</span>`;
+          } else {
+            const val = appState.cloze.answers[seg.id] || '';
+            const isCorrect = val === seg.answer;
+            let selectStyle = 'border-slate-300 bg-white text-slate-800 focus:border-rose-500';
+            if (isChecked) {
+              selectStyle = isCorrect
+                ? 'border-emerald-500 bg-emerald-100 text-emerald-950 font-black'
+                : 'border-rose-500 bg-rose-100 text-rose-950 font-black';
+            }
+            const opts = seg.options.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('');
+            return `
+              <span class="inline-flex items-center align-baseline mx-1 my-1">
+                <span class="px-1.5 py-0.5 text-xs font-black rounded-l-lg bg-slate-700 text-white">${seg.id.toUpperCase()}</span>
+                <select
+                  onchange="updateClozeAnswer('${seg.id}', this.value)"
+                  class="px-2.5 py-1 rounded-r-lg border-2 text-sm sm:text-base font-bold cursor-pointer focus:outline-none transition ${selectStyle}"
+                >
+                  <option value="">-- 請選擇 --</option>
+                  ${opts}
+                </select>
+              </span>
+            `;
+          }
+        }).join('');
+
+        const blanksInSit = sit.segments.filter(s => s.type === 'blank');
+        const explanationsHtml = isChecked ? `
+          <div class="mt-4 pt-4 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${blanksInSit.map(b => {
+              const userVal = appState.cloze.answers[b.id] || '未作答';
+              const ok = userVal === b.answer;
+              return `
+                <div class="p-3 rounded-2xl text-xs sm:text-sm ${ok ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
+                  <div class="font-extrabold flex items-center gap-1.5 mb-1">
+                    <span class="px-1.5 py-0.2 rounded bg-slate-800 text-white text-xs">${b.id.toUpperCase()}</span>
+                    ${ok
+                      ? `<span class="text-emerald-700"><i class="fa-solid fa-check"></i> 答對 (${b.answer})</span>`
+                      : `<span class="text-rose-700"><i class="fa-solid fa-xmark"></i> 你的答案：${userVal} → 正解：${b.answer}</span>`
+                    }
+                  </div>
+                  <p class="text-slate-700 leading-relaxed">${b.explanation}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="p-5 rounded-3xl border-2 border-slate-200 bg-slate-50/60">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+                <span class="text-2xl">${sit.icon}</span>
+                ${sit.title}
+              </h3>
+              <button
+                onclick="speakText(\`${sit.fullTextForSpeech.replace(/'/g, "\\'")}\`)"
+                class="px-3.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs flex items-center gap-1.5 transition"
+              >
+                <i class="fa-solid fa-volume-high"></i> 朗讀完整情境對話
+              </button>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 text-base sm:text-lg leading-loose text-slate-800 font-medium">
+              ${paragraphHtml}
+            </div>
+
+            ${explanationsHtml}
+          </div>
+        `;
+      }).join('');
+
+      if (isChecked) {
+        const score = getClozeScore();
+        document.getElementById('clozeSummaryText').innerHTML =
+          `檢核完成！你在生活情境克漏字獲得 <span class="text-lg font-black text-rose-600">${score} / 8</span> 題正確！請查看上方各格詳細解析。`;
+      } else {
+        document.getElementById('clozeSummaryText').textContent =
+          '請完成上方兩段生活情境共 8 個空格後，點擊右側按鈕進行即時檢核與解析！';
+      }
+    }
+
+    function updateClozeAnswer(blankId, value) {
+      appState.cloze.answers[blankId] = value;
+      if (appState.cloze.checked) {
+        appState.cloze.checked = false;
+      }
+      saveProgress();
+    }
+
+    function checkClozeAnswers() {
+      appState.cloze.checked = true;
+      saveProgress();
+      renderCloze();
+      const score = getClozeScore();
+      showToast(`克漏字檢核完成！答對 ${score} / 8 格`, score === 8 ? 'success' : 'info');
+    }
+
+    /* ==========================================================================
+       6. 分頁切換、儀表板統計、成績單匯出與重置功能
+       ========================================================================== */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      saveProgress();
+
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+      const activeStyles = {
+        mastery: 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-200',
+        phrase: 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-200',
+        listening: 'border-sky-500 bg-sky-50/70 ring-2 ring-sky-200',
+        reading: 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-200',
+        cloze: 'border-rose-500 bg-rose-50/70 ring-2 ring-rose-200',
+      };
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn group p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all flex flex-col justify-between shadow-sm';
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.className = `tab-btn group p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between shadow-md ${activeStyles[tabName]}`;
+    }
+
+    function getClozeScore() {
+      if (!appState.cloze.checked) return 0;
+      let score = 0;
+      CLOZE_SITUATIONS.forEach(sit => {
+        sit.segments.forEach(seg => {
+          if (seg.type === 'blank' && appState.cloze.answers[seg.id] === seg.answer) {
+            score++;
+          }
+        });
+      });
+      return score;
+    }
+
+    function getStatsSummary() {
+      let masteryScore = 0, masteryDone = 0;
+      MASTERY_QUESTIONS.forEach(q => {
+        const r = appState.mastery[q.id];
+        if (r && r.checked) {
+          masteryDone++;
+          if (r.selected === q.answer) masteryScore++;
+        }
+      });
+
+      let phraseScore = 0, phraseDone = 0;
+      PHRASE_QUESTIONS.forEach(q => {
+        const st = appState.phrase[q.id];
+        if (st && st.checked) {
+          phraseDone++;
+          if (st.isCorrect) phraseScore++;
+        }
+      });
+
+      let listeningScore = 0, listeningDone = 0;
+      LISTENING_QUESTIONS.forEach(q => {
+        const r = appState.listening[q.id];
+        if (r && r.checked) {
+          listeningDone++;
+          if (r.selected === q.answer) listeningScore++;
+        }
+      });
+
+      let readingScore = 0, readingDone = 0;
+      READING_QUESTIONS.forEach(q => {
+        const r = appState.reading[q.id];
+        if (r && r.checked) {
+          readingDone++;
+          if (r.selected === q.answer) readingScore++;
+        }
+      });
+
+      const clozeScore = getClozeScore();
+      const clozeDone = appState.cloze.checked ? 8 : 0;
+
+      const totalItems = 34;
+      const totalDone = masteryDone + phraseDone + listeningDone + readingDone + clozeDone;
+      const totalCorrect = masteryScore + phraseScore + listeningScore + readingScore + clozeScore;
+      const totalScore = Math.round((totalCorrect / totalItems) * 100);
+      const accuracyPct = totalDone === 0 ? 0 : Math.round((totalCorrect / totalDone) * 100);
+      const progressPct = Math.round((totalDone / totalItems) * 100);
+
+      // 榮譽稱號判定
+      let badgeTitle = '🌱 森林見習生';
+      if (totalCorrect >= 31) badgeTitle = '👑 雙語小達人';
+      else if (totalCorrect >= 22) badgeTitle = '🦁 動物保育小尖兵';
+      else if (totalCorrect >= 10) badgeTitle = '🐨 無尾熊探險家';
+
+      return {
+        masteryScore, masteryDone,
+        phraseScore, phraseDone,
+        listeningScore, listeningDone,
+        readingScore, readingDone,
+        clozeScore, clozeDone,
+        totalItems, totalDone, totalCorrect,
+        totalScore, accuracyPct, progressPct, badgeTitle
+      };
+    }
+
+    function updateDashboard() {
+      const s = getStatsSummary();
+
+      updateBadge('badge-mastery', s.masteryScore, 10, s.masteryDone === 10);
+      updateBadge('badge-phrase', s.phraseScore, 6, s.phraseDone === 6);
+      updateBadge('badge-listening', s.listeningScore, 6, s.listeningDone === 6);
+      updateBadge('badge-reading', s.readingScore, 4, s.readingDone === 4);
+      updateBadge('badge-cloze', s.clozeScore, 8, s.clozeDone === 8);
+
+      document.getElementById('dashDone').textContent = s.totalDone;
+      document.getElementById('dashTotalItems').textContent = s.totalItems;
+      document.getElementById('dashProgress').textContent = s.progressPct;
+      document.getElementById('dashScore').textContent = s.totalScore;
+      document.getElementById('dashAccuracy').textContent = s.accuracyPct;
+      document.getElementById('dashBadgeTitle').textContent = s.badgeTitle;
+
+      const starCount = s.totalCorrect === 0 ? 0 : Math.min(5, Math.ceil((s.totalCorrect / s.totalItems) * 5));
+      let starsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        starsHtml += i <= starCount
+          ? '<i class="fa-solid fa-star text-amber-400"></i>'
+          : '<i class="fa-regular fa-star text-amber-300"></i>';
+      }
+      starsHtml += `<span class="text-xs text-slate-600 font-bold ml-1.5">已答對 ${s.totalCorrect} / ${s.totalItems} 題</span>`;
+      document.getElementById('dashStars').innerHTML = starsHtml;
+    }
+
+    function updateBadge(elId, score, max, isFinished) {
+      const el = document.getElementById(elId);
+      el.textContent = `${score}/${max}`;
+      if (isFinished && score === max) {
+        el.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-white';
+      } else if (score > 0) {
+        el.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900';
+      } else {
+        el.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+      }
+    }
+
+    function resetModule(moduleName) {
+      if (moduleName === 'mastery') {
+        appState.mastery = {};
+        renderMastery();
+      } else if (moduleName === 'phrase') {
+        appState.phrase = {};
+        renderPhrase();
+      } else if (moduleName === 'listening') {
+        appState.listening = {};
+        renderListening();
+      } else if (moduleName === 'reading') {
+        appState.reading = {};
+        renderReading();
+      } else if (moduleName === 'cloze') {
+        appState.cloze = { answers: {}, checked: false };
+        renderCloze();
+      }
+      saveProgress();
+      showToast('已重置本單元練習紀錄！', 'info');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      const preservedStudent = appState.studentId;
+      const preservedRate = appState.speechRate;
+      const preservedTab = appState.activeTab;
+      appState = {
+        studentId: preservedStudent,
+        speechRate: preservedRate,
+        activeTab: preservedTab,
+        mastery: {},
+        phrase: {},
+        listening: {},
+        reading: {},
+        cloze: { answers: {}, checked: false }
+      };
+      saveProgress();
+      renderAll();
+      closeResetModal();
+      showToast('Unit 4 學習進度已成功重置！', 'success');
+    }
+
+    function openReportModal() {
+      const s = getStatsSummary();
+      const student = appState.studentId.trim() || '（尚未填寫班級座號姓名）';
+      const now = new Date().toLocaleString('zh-TW', { hour12: false });
+
+      const report = [
+        `📋 【翰林版 Here We Go 5】Unit 4 英語學習成績單`,
+        `單元主題：Unit 4: How Many Koalas Are There? & Christmas`,
+        `學生資訊：${student}`,
+        `匯出時間：${now}`,
+        `----------------------------------------`,
+        `🏆 榮譽稱號：${s.badgeTitle}`,
+        `📊 總得分：${s.totalScore} 分（答對 ${s.totalCorrect} / ${s.totalItems} 題）`,
+        `🎯 完成進度：${s.progressPct}% ｜ 作答正確率：${s.accuracyPct}%`,
+        `----------------------------------------`,
+        `1. 精熟測驗：${s.masteryScore} / 10 題`,
+        `2. 短語句型重組：${s.phraseScore} / 6 題`,
+        `3. 聽力測驗：${s.listeningScore} / 6 題`,
+        `4. 閱讀測驗：${s.readingScore} / 4 題`,
+        `5. 生活情境克漏字：${s.clozeScore} / 8 格`
+      ].join('\n');
+
+      document.getElementById('reportTextArea').value = report;
+      const modal = document.getElementById('reportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById('reportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReportText() {
+      const textarea = document.getElementById('reportTextArea');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('成績單已複製到剪貼簿！', 'success');
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字複製', 'warning');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastMsg');
+
+      text.textContent = msg;
+      if (type === 'success') {
+        icon.className = 'fa-solid fa-circle-check text-emerald-400';
+      } else if (type === 'warning') {
+        icon.className = 'fa-solid fa-circle-exclamation text-amber-400';
+      } else {
+        icon.className = 'fa-solid fa-circle-info text-sky-400';
+      }
+
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function renderAll() {
+      renderStudyGuide();
+      renderMastery();
+      renderPhrase();
+      renderListening();
+      renderReading();
+      renderCloze();
+      updateRateButtonUI();
+      switchTab(appState.activeTab || 'mastery');
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      const studentInput = document.getElementById('studentIdInput');
+      studentInput.value = appState.studentId || '';
+      studentInput.addEventListener('input', (e) => {
+        appState.studentId = e.target.value;
+        saveProgress();
+      });
+      renderAll();
+    });
+  </script>
+</body>
+</html>
